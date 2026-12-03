@@ -147,6 +147,16 @@ async function ensureNavs() {
   render();
 }
 
+/** SBIの銘柄名を、このページの表記（NF、半角英数、ヘッジなし等）にそろえる */
+function shortName(name) {
+  return (name ?? "").normalize("NFKC")
+    .replace(/NEXT\s*FUNDS/gi, "NF")
+    .replace(/連動型上場投信$/, "")
+    .replace(/指数(?=\()/, "")
+    .replace(/為替ヘッジ/g, "ヘッジ")
+    .replace(/\s+/g, " ").trim();
+}
+
 // ---------- calculation ----------
 function sortedTrades() {
   return [...state.trades, ...state.autoTrades].sort((a, b) => a.date.localeCompare(b.date) || TYPE_ORDER[a.type] - TYPE_ORDER[b.type]);
@@ -670,7 +680,7 @@ function bindForm() {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(form));
-    const t = { date: f.date, type: f.type, code: f.code.trim(), name: f.name.trim(), kind: f.kind, account: f.account };
+    const t = { date: f.date, type: f.type, code: f.code.trim(), name: shortName(f.name), kind: f.kind, account: f.account };
     if (f.type === "split") {
       t.qty = 0;
       t.ratio = Number(f.ratio);
@@ -796,7 +806,7 @@ async function initFirebase() {
   };
   au.onAuthStateChanged(auth, (u) => { state.user = u; render(); });
   fs.onSnapshot(fs.collection(db, "trades"), (snap) => {
-    state.trades = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    state.trades = snap.docs.map((d) => ({ id: d.id, ...d.data() })).map((t) => ({ ...t, name: shortName(t.name) }));
     render();
   });
   fs.onSnapshot(fs.collection(db, "plans"), (snap) => {
