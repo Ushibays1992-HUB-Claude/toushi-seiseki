@@ -86,7 +86,8 @@ def load_collection(name):
 def load_trades():
     """売買記録と積立設定。売買記録が取れないときは seed.json を使う。"""
     trades = load_collection("trades") or load_json(DATA / "seed.json", {"trades": []})["trades"]
-    return trades + (load_collection("plans") or [])
+    manual = load_json(DATA / "manual_trades.json", {"trades": []})["trades"]
+    return trades + manual + (load_collection("plans") or [])
 
 
 def fetch_nav_history(code, isin):

@@ -14,6 +14,7 @@ const state = {
   yearend: {},
   dividends: {},
   seed: [],
+  manual: [], // data/manual_trades.json（依頼を受けて追加した売買）
   trades: [],
   plans: [],
   autoTrades: [],
@@ -806,7 +807,7 @@ async function initFirebase() {
   };
   au.onAuthStateChanged(auth, (u) => { state.user = u; render(); });
   fs.onSnapshot(fs.collection(db, "trades"), (snap) => {
-    state.trades = snap.docs.map((d) => ({ id: d.id, ...d.data() })).map((t) => ({ ...t, name: shortName(t.name) }));
+    state.trades = [...snap.docs.map((d) => ({ id: d.id, ...d.data() })), ...state.manual].map((t) => ({ ...t, name: shortName(t.name) }));
     render();
   });
   fs.onSnapshot(fs.collection(db, "plans"), (snap) => {
@@ -822,10 +823,11 @@ async function initFirebase() {
 
 // ---------- boot ----------
 async function boot() {
-  const [seed, market, dividends, holidays] = await Promise.all([
+  const [seed, market, dividends, holidays, manual] = await Promise.all([
     getJSON("data/seed.json", { trades: [] }), getJSON("data/market.json", { prices: {} }), getJSON("data/dividends.json", {}),
-    getJSON("data/holidays_jp.json", []),
+    getJSON("data/holidays_jp.json", []), getJSON("data/manual_trades.json", { trades: [] }),
   ]);
+  state.manual = manual.trades;
   state.holidaysJP = new Set(holidays);
   const histYears = await getJSON("data/history/index.json", []);
   const hist = await Promise.all(histYears.map((y) => getJSON(`data/history/${y}.json`, null)));
@@ -847,7 +849,7 @@ async function boot() {
     render();
     await initFirebase();
   } else {
-    state.trades = state.seed;
+    state.trades = [...state.seed, ...state.manual];
     render();
   }
 }

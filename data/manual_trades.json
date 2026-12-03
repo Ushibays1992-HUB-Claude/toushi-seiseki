@@ -1,0 +1,8 @@
+{
+  "note": "ページで入力せずに、依頼を受けて追加した売買。ページの「削除」では消せない",
+  "trades": [
+    {"date": "2026-12-03", "type": "buy", "code": "1656", "name": "iS コア米国債7-10年", "kind": "stock", "account": "NISA成長", "qty": 1600, "price": 305.6, "amount": 488960},
+    {"date": "2026-12-03", "type": "buy", "code": "1343", "name": "NF 東証REIT", "kind": "stock", "account": "NISA成長", "qty": 200, "price": 1746.5, "amount": 349300},
+    {"date": "2026-12-03", "type": "buy", "code": "1658", "name": "iS コアMSCI新興国株", "kind": "stock", "account": "NISA成長", "qty": 90, "price": 3998.9, "amount": 359901}
+  ]
+}
