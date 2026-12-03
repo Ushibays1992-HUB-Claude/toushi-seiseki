@@ -525,6 +525,71 @@ function tradeForm() {
   </form>`;
 }
 
+// ---------- NISA枠 ----------
+const NISA_START = 2024;
+const NISA_LIMITS = { growthYear: 2400000, tsumitateYear: 1200000, life: 18000000, growthLife: 12000000 };
+const NISA_KIND = { "NISA成長": "growth", "NISAつみたて": "tsumitate" };
+
+/** 新NISA口座の売買（確定した年は history、それ以降はページの記録と積立） */
+function nisaTrades(upto) {
+  const out = [];
+  for (let y = NISA_START; y <= upto; y++) {
+    const list = state.history[y]?.trades ?? sortedTrades().filter((t) => t.date.startsWith(`${y}-`));
+    out.push(...list.filter((t) => NISA_KIND[t.account] && (t.type === "buy" || t.type === "sell")));
+  }
+  return out.sort((a, b) => a.date.localeCompare(b.date) || TYPE_ORDER[a.type] - TYPE_ORDER[b.type]);
+}
+
+/** year年の枠の利用状況。年間枠はその年の買付額、生涯枠は買付額の合計から前年までに売った分の取得額を引く */
+function nisaUsage(year) {
+  const used = { growthYear: 0, tsumitateYear: 0, growthLife: 0, tsumitateLife: 0 };
+  const lots = {};
+  for (const t of nisaTrades(year)) {
+    const kind = NISA_KIND[t.account];
+    const lot = (lots[`${t.account}|${t.code}`] ??= { qty: 0, cost: 0 });
+    if (t.type === "buy") {
+      lot.qty += t.qty ?? 0;
+      lot.cost += t.amount ?? 0;
+      used[`${kind}Life`] += t.amount ?? 0;
+      if (t.date.startsWith(`${year}-`)) used[`${kind}Year`] += t.amount ?? 0;
+    } else {
+      const share = lot.qty > 0 ? Math.min(1, (t.qty ?? lot.qty) / lot.qty) : 1;
+      const cost = lot.cost * share;
+      lot.qty -= t.qty ?? lot.qty;
+      lot.cost -= cost;
+      if (Number(t.date.slice(0, 4)) < year) used[`${kind}Life`] -= cost; // 売った枠は翌年に戻る
+    }
+  }
+  return used;
+}
+
+function nisaBar(label, parts, limit) {
+  const total = parts.reduce((a, p) => a + p.v, 0);
+  return `<div class="nisa-row">
+    <div class="nisa-head"><span>${label}</span><span><strong>${yen(total)}</strong> / ${yen(limit)}（${(total / limit * 100).toFixed(1)}%）</span></div>
+    <div class="nisa-bar">${parts.map((p) => `<span class="${p.cls}" style="width:${Math.min(100, p.v / limit * 100)}%"></span>`).join("")}</div>
+    <div class="nisa-rest muted">残り ${yen(Math.max(0, limit - total))}</div>
+  </div>`;
+}
+
+function nisaCard(year, isCurrent) {
+  if (year < NISA_START) return "";
+  const u = nisaUsage(year);
+  const L = NISA_LIMITS;
+  return `<section class="card"><h2>新NISA枠の利用状況 <small>買付額で計算${isCurrent ? "（今日まで）" : `（${year}年末時点）`}。売った分の生涯枠は翌年に戻る</small></h2>
+    <div class="nisa">
+      <div class="nisa-group"><h3>${year}年の年間投資枠</h3>
+        ${nisaBar("成長投資枠", [{ v: u.growthYear, cls: "g" }], L.growthYear)}
+        ${nisaBar("つみたて投資枠", [{ v: u.tsumitateYear, cls: "t" }], L.tsumitateYear)}
+      </div>
+      <div class="nisa-group"><h3>生涯投資枠</h3>
+        ${nisaBar("合計", [{ v: u.growthLife, cls: "g" }, { v: u.tsumitateLife, cls: "t" }], L.life)}
+        ${nisaBar("うち成長投資枠", [{ v: u.growthLife, cls: "g" }], L.growthLife)}
+      </div>
+    </div>
+  </section>`;
+}
+
 function renderYear(year) {
   const r = yearReport(year);
   const t = r.total;
@@ -538,6 +603,7 @@ function renderYear(year) {
     ${holdingsSections(r.rows, "銘柄別の成績", { values: true, endLabel: r.isCurrent ? "現在評価額" : "年末評価額", priceLabel: r.isCurrent ? "現在値" : "年末値", soldNote: r.isCurrent ? "現在は保有していない銘柄" : "年末時点で保有していない銘柄" })}
     <section class="card"><h2>売買履歴</h2>${tradeTable(r.trades, r.history)}</section>
     <section class="card"><h2>配当金 <small>NISA口座は非課税、特定・一般口座は税引後</small></h2>${dividendTable(r.divs, r.history)}</section>
+    ${nisaCard(year, r.isCurrent)}
     ${r.isCurrent && (state.plans.length || state.user) ? `<section class="card"><h2>積立設定 <small>毎月の買付を自動で売買履歴に計上します</small></h2>${planCard()}</section>` : ""}`;
 }
 

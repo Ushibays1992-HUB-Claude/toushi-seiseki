@@ -202,3 +202,13 @@ table.holdings td.n { overflow: hidden; text-overflow: ellipsis; }
   table.holdings thead th:first-child { background: var(--surface-2); }
   table.holdings tbody tr:hover td:first-child { background: var(--surface-2); }
 }
+
+/* 新NISA枠の利用状況 */
+.nisa { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px 24px; }
+.nisa-group h3 { font-size: .82rem; font-weight: 500; color: var(--muted); margin: 0 0 6px; }
+.nisa-row { margin-bottom: 10px; }
+.nisa-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: .84rem; font-variant-numeric: tabular-nums; }
+.nisa-bar { display: flex; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; margin-top: 3px; }
+.nisa-bar .g { background: var(--accent); }
+.nisa-bar .t { background: #2fb58a; }
+.nisa-rest { font-size: .74rem; text-align: right; }
