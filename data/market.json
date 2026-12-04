@@ -1,10 +1,10 @@
 {
- "updatedAt": "2026-12-03T23:29+09:00",
+ "updatedAt": "2026-12-05T05:19+09:00",
  "prices": {
   "0331418A": {
-   "price": 37017,
-   "date": "2026-12-02",
-   "prevClose": 36512,
+   "price": 37156,
+   "date": "2026-12-04",
+   "prevClose": 37124,
    "suspect": false
   },
   "2562": {
