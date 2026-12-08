@@ -1,130 +1,130 @@
 {
- "updatedAt": "2026-12-05T05:19+09:00",
+ "updatedAt": "2026-12-08T10:17+09:00",
  "prices": {
   "0331418A": {
-   "price": 37156,
-   "date": "2026-12-04",
-   "prevClose": 37124,
+   "price": 36690,
+   "date": "2026-12-07",
+   "prevClose": 37156,
    "suspect": false
   },
   "2562": {
-   "price": 3528.0,
-   "date": "2026-12-03",
-   "prevClose": 3520.0,
+   "price": 3480.0,
+   "date": "2026-12-08",
+   "prevClose": 3500.0,
    "suspect": false
   },
   "1497": {
-   "price": 1655.0,
-   "date": "2026-12-03",
-   "prevClose": 1653.0,
+   "price": 1651.0,
+   "date": "2026-12-08",
+   "prevClose": 1652.0,
    "suspect": false
   },
   "2559": {
-   "price": 2902.0,
-   "date": "2026-12-03",
-   "prevClose": 2870.0,
+   "price": 2803.0,
+   "date": "2026-12-08",
+   "prevClose": 2828.0,
    "suspect": false
   },
   "1545": {
-   "price": 223.5,
-   "date": "2026-12-03",
-   "prevClose": 221.6,
+   "price": 213.7,
+   "date": "2026-12-08",
+   "prevClose": 216.7,
    "suspect": false
   },
   "1658": {
-   "price": 3980.0,
-   "date": "2026-12-03",
-   "prevClose": 3945.0,
+   "price": 3839.0,
+   "date": "2026-12-08",
+   "prevClose": 3836.0,
    "suspect": false
   },
   "2529": {
-   "price": 2369.0,
-   "date": "2026-12-03",
-   "prevClose": 2356.0,
+   "price": 2329.0,
+   "date": "2026-12-08",
+   "prevClose": 2345.0,
    "suspect": false
   },
   "486A": {
-   "price": 2075.0,
-   "date": "2026-12-03",
-   "prevClose": 2053.0,
+   "price": 2062.0,
+   "date": "2026-12-08",
+   "prevClose": 2040.0,
    "suspect": false
   },
   "1681": {
-   "price": 3118.0,
-   "date": "2026-12-03",
-   "prevClose": 3071.0,
+   "price": 2959.0,
+   "date": "2026-12-08",
+   "prevClose": 2997.0,
    "suspect": false
   },
   "2515": {
-   "price": 1642.0,
-   "date": "2026-12-03",
+   "price": 1635.0,
+   "date": "2026-12-08",
    "prevClose": 1637.0,
    "suspect": false
   },
   "9202": {
-   "price": 3249.0,
-   "date": "2026-12-03",
-   "prevClose": 3291.0,
+   "price": 3233.0,
+   "date": "2026-12-08",
+   "prevClose": 3313.0,
    "suspect": false
   },
   "2633": {
-   "price": 549.7,
-   "date": "2026-12-03",
-   "prevClose": 548.1,
+   "price": 533.4,
+   "date": "2026-12-08",
+   "prevClose": 541.5,
    "suspect": false
   },
   "1306": {
-   "price": 418.8,
-   "date": "2026-12-03",
-   "prevClose": 411.9,
+   "price": 405.4,
+   "date": "2026-12-08",
+   "prevClose": 409.2,
    "suspect": false
   },
   "1489": {
-   "price": 3573.0,
-   "date": "2026-12-03",
-   "prevClose": 3548.0,
+   "price": 3514.0,
+   "date": "2026-12-08",
+   "prevClose": 3535.0,
    "suspect": false
   },
   "2563": {
-   "price": 388.3,
-   "date": "2026-12-03",
-   "prevClose": 388.8,
+   "price": 378.2,
+   "date": "2026-12-08",
+   "prevClose": 381.1,
    "suspect": false
   },
   "1326": {
-   "price": 54040.0,
-   "date": "2026-12-03",
-   "prevClose": 53120.0,
+   "price": 55280.0,
+   "date": "2026-12-08",
+   "prevClose": 55480.0,
    "suspect": false
   },
   "2432": {
-   "price": 2624.0,
-   "date": "2026-12-03",
-   "prevClose": 2618.0,
+   "price": 2638.5,
+   "date": "2026-12-08",
+   "prevClose": 2632.5,
    "suspect": false
   },
   "618A": {
-   "price": 1579.0,
-   "date": "2026-12-03",
-   "prevClose": 1541.0,
+   "price": 1638.0,
+   "date": "2026-12-08",
+   "prevClose": 1623.0,
    "suspect": false
   },
   "2845": {
-   "price": 3278.0,
-   "date": "2026-12-03",
-   "prevClose": 3245.0,
+   "price": 3143.0,
+   "date": "2026-12-08",
+   "prevClose": 3175.0,
    "suspect": false
   },
   "1656": {
-   "price": 306.0,
-   "date": "2026-12-03",
-   "prevClose": 305.5,
+   "price": 307.0,
+   "date": "2026-12-08",
+   "prevClose": 307.0,
    "suspect": false
   },
   "1343": {
-   "price": 1749.0,
-   "date": "2026-12-03",
-   "prevClose": 1748.5,
+   "price": 1747.5,
+   "date": "2026-12-08",
+   "prevClose": 1747.0,
    "suspect": false
   }
  }
