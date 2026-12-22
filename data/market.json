@@ -1,10 +1,10 @@
 {
- "updatedAt": "2026-12-22T05:48+09:00",
+ "updatedAt": "2026-12-23T03:45+09:00",
  "prices": {
   "0331418A": {
-   "price": 36564,
-   "date": "2026-12-21",
-   "prevClose": 36039,
+   "price": 36835,
+   "date": "2026-12-22",
+   "prevClose": 36564,
    "suspect": false
   },
   "2562": {
@@ -62,9 +62,9 @@
    "suspect": false
   },
   "9202": {
-   "price": 3455.0,
-   "date": "2026-12-18",
-   "prevClose": 3480.0,
+   "price": 3518.0,
+   "date": "2026-12-21",
+   "prevClose": 3455.0,
    "suspect": false
   },
   "2633": {
@@ -98,15 +98,15 @@
    "suspect": false
   },
   "2432": {
-   "price": 2546.0,
-   "date": "2026-12-18",
-   "prevClose": 2534.5,
+   "price": 2591.0,
+   "date": "2026-12-21",
+   "prevClose": 2546.0,
    "suspect": false
   },
   "618A": {
-   "price": 1720.0,
-   "date": "2026-12-18",
-   "prevClose": 1723.0,
+   "price": 1719.0,
+   "date": "2026-12-21",
+   "prevClose": 1720.0,
    "suspect": false
   },
   "2845": {
